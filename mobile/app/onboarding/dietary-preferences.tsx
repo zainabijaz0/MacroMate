@@ -63,7 +63,7 @@ export default function DietaryPreferences() {
           title="Finish Setup"
           onPress={async () => {
             await setItem("onboarding.dietaryPreferences", { diet, allergies });
-            router.replace("/(tabs)/home");
+            router.push("/onboarding/food-preferences");
           }}
         />
       </View>
