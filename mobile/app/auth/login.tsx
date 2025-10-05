@@ -25,7 +25,12 @@ export default function Login() {
       </View>
 
       <View className="mt-6">
-        <Button title="Sign in" onPress={() => {}} />
+        <Button title="Sign in" onPress={async () => {
+          const { setSecureItem } = await import("../../src/utils/secure");
+          const Toast = (await import("react-native-toast-message")).default;
+          await setSecureItem("auth.token", "demo-token");
+          Toast.show({ type: "success", text1: "Signed in" });
+        }} />
       </View>
     </ScrollView>
   );

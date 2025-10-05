@@ -44,7 +44,10 @@ export default function ManualMeal() {
       </View>
 
       <View className="mt-6">
-        <Button title="Save" disabled={!valid} onPress={() => {}} />
+        <Button title="Save" disabled={!valid} onPress={async () => {
+          const Toast = (await import("react-native-toast-message")).default;
+          Toast.show({ type: "success", text1: "Meal saved" });
+        }} />
       </View>
     </ScrollView>
   );

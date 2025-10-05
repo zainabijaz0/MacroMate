@@ -22,9 +22,11 @@ export default function SnapMeal() {
     setResult(null);
   }
 
-  function analyze() {
+  async function analyze() {
     if (!uri) return;
     setResult("Grilled Chicken Salad • 420 kcal • P30 C35 F15");
+    const Toast = (await import("react-native-toast-message")).default;
+    Toast.show({ type: "success", text1: "Meal analyzed" });
   }
 
   return (

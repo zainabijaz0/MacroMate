@@ -43,7 +43,10 @@ export default function Signup() {
       </View>
 
       <View className="mt-6">
-        <Button title="Create Account" disabled={!valid} onPress={() => {}} />
+        <Button title="Create Account" disabled={!valid} onPress={async () => {
+          const Toast = (await import("react-native-toast-message")).default;
+          Toast.show({ type: "success", text1: "Account created" });
+        }} />
       </View>
     </ScrollView>
   );

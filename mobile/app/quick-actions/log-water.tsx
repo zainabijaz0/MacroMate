@@ -21,7 +21,10 @@ export default function LogWater() {
       </View>
 
       <View className="mt-6">
-        <Button title="Add" disabled={!valid} onPress={() => {}} />
+        <Button title="Add" disabled={!valid} onPress={async () => {
+          const Toast = (await import("react-native-toast-message")).default;
+          Toast.show({ type: "success", text1: "Water added" });
+        }} />
       </View>
     </ScrollView>
   );

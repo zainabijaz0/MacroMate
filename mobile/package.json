@@ -27,7 +27,8 @@
     "moti": "^0.28.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.5.2",
-    "react-native-toast-message": "^2.2.0"
+    "react-native-toast-message": "^2.2.0",
+    "expo-secure-store": "~14.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",
