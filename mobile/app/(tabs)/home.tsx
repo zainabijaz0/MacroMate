@@ -23,6 +23,11 @@ export default function Home() {
           <QuickAccess />
         </View>
       </View>
+      <Link href="/command" asChild>
+        <View className="absolute right-5 bottom-5 bg-primary rounded-full px-4 py-3 shadow">
+          <Text className="text-white font-semibold">Command</Text>
+        </View>
+      </Link>
     </ScrollView>
   );
 }
