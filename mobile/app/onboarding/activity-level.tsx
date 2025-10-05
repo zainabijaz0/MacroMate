@@ -43,7 +43,7 @@ export default function ActivityLevel() {
           onPress={async () => {
             if (!value) return;
             await setItem("onboarding.activityLevel", value);
-            router.push("/onboarding/welcome");
+            router.push("/onboarding/basic-info");
           }}
         />
       </View>
