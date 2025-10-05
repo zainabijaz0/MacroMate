@@ -5,7 +5,7 @@ import { Button } from "../../src/components/ui/Button";
 const PARTS = ["Full Body", "Upper", "Lower", "Push", "Pull", "Core"] as const;
 
 export default function WorkoutGenerator() {
-  const [part, setPart] = useState<(typeof PARTS)[number]("Full Body"));
+  const [part, setPart] = useState<(typeof PARTS)[number]>("Full Body");
   const [duration, setDuration] = useState(30);
   const [plan, setPlan] = useState<string[] | null>(null);
 
