@@ -8,6 +8,12 @@ export default function Log() {
     <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
       <Text className="text-2xl font-bold text-text-primary">Log</Text>
       <View className="mt-4 gap-3">
+        <Link href="/quick-actions/add-weight" asChild>
+          <Card>
+            <CardTitle>Add Weight</CardTitle>
+            <CardDescription>Track your weight</CardDescription>
+          </Card>
+        </Link>
         <Link href="/quick-actions/manual-meal" asChild>
           <Card>
             <CardTitle>Manual Meal</CardTitle>
