@@ -7,10 +7,18 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 export function QuickAccess() {
   const items = [
     { href: "/quick-actions/snap-meal", label: "Snap Meal", icon: "camera" },
-    { href: "/quick-actions/manual-meal", label: "Manual Meal", icon: "create" },
+    {
+      href: "/quick-actions/manual-meal",
+      label: "Manual Meal",
+      icon: "create",
+    },
     { href: "/quick-actions/log-water", label: "Log Water", icon: "water" },
     { href: "/ai/meal-generator", label: "Meal Generator", icon: "restaurant" },
-    { href: "/ai/workout-generator", label: "Workout Generator", icon: "barbell" },
+    {
+      href: "/ai/workout-generator",
+      label: "Workout Generator",
+      icon: "barbell",
+    },
     { href: "/ai/ai-insights", label: "AI Insights", icon: "sparkles" },
   ];
   return (

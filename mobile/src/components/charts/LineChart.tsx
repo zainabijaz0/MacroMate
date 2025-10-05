@@ -2,7 +2,11 @@ import React from "react";
 import { View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-export function LineChart({ data = [60, 61, 62, 61.5, 61, 60.8, 60.5] }: { data?: number[] }) {
+export function LineChart({
+  data = [60, 61, 62, 61.5, 61, 60.8, 60.5],
+}: {
+  data?: number[];
+}) {
   const width = 320;
   const height = 120;
   const min = Math.min(...data);

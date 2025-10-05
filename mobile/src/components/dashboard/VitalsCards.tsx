@@ -13,7 +13,9 @@ export function VitalsCards() {
       {items.map((it) => (
         <Card key={it.label} className="w-[48%]">
           <Text className="text-sm text-text-secondary">{it.label}</Text>
-          <Text className="text-xl font-semibold text-text-primary">{it.value}</Text>
+          <Text className="text-xl font-semibold text-text-primary">
+            {it.value}
+          </Text>
         </Card>
       ))}
     </View>

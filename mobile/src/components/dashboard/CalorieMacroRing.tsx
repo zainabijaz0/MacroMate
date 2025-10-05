@@ -2,7 +2,19 @@ import React from "react";
 import { View, Text } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 
-export function CalorieMacroRing({ calories = 1200, target = 2000, protein = 80, carbs = 150, fat = 50 }: { calories?: number; target?: number; protein?: number; carbs?: number; fat?: number }) {
+export function CalorieMacroRing({
+  calories = 1200,
+  target = 2000,
+  protein = 80,
+  carbs = 150,
+  fat = 50,
+}: {
+  calories?: number;
+  target?: number;
+  protein?: number;
+  carbs?: number;
+  fat?: number;
+}) {
   const size = 160;
   const stroke = 12;
   const r = (size - stroke) / 2;
@@ -20,7 +32,14 @@ export function CalorieMacroRing({ calories = 1200, target = 2000, protein = 80,
   return (
     <View className="items-center">
       <Svg width={size} height={size}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke="#EEF2F6" strokeWidth={stroke} fill="none" />
+        <Circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          stroke="#EEF2F6"
+          strokeWidth={stroke}
+          fill="none"
+        />
         <Circle
           cx={size / 2}
           cy={size / 2}
@@ -67,11 +86,28 @@ export function CalorieMacroRing({ calories = 1200, target = 2000, protein = 80,
   );
 }
 
-function Legend({ color, label, value }: { color: string; label: string; value: number }) {
+function Legend({
+  color,
+  label,
+  value,
+}: {
+  color: string;
+  label: string;
+  value: number;
+}) {
   return (
     <View className="flex-row items-center gap-1">
-      <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-      <Text className="text-xs text-text-secondary">{label}: {value}g</Text>
+      <View
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: 5,
+          backgroundColor: color,
+        }}
+      />
+      <Text className="text-xs text-text-secondary">
+        {label}: {value}g
+      </Text>
     </View>
   );
 }

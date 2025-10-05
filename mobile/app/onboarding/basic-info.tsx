@@ -11,21 +11,40 @@ export default function BasicInfo() {
   const [sex, setSex] = useState<"male" | "female" | "other" | "">("");
   const [age, setAge] = useState("");
 
-  const valid = Boolean(name) && Boolean(sex) && /^\d+$/.test(age) && Number(age) > 0 && Number(age) < 120;
+  const valid =
+    Boolean(name) &&
+    Boolean(sex) &&
+    /^\d+$/.test(age) &&
+    Number(age) > 0 &&
+    Number(age) < 120;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
-      <Text className="text-2xl font-bold text-text-primary">Basic Information</Text>
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
+      <Text className="text-2xl font-bold text-text-primary">
+        Basic Information
+      </Text>
       <Text className="mt-1 text-text-secondary">Tell us a bit about you</Text>
 
       <View className="mt-5 gap-3">
         <View>
           <Label>Full Name</Label>
-          <Input value={name} onChangeText={setName} placeholder="Alex Johnson" />
+          <Input
+            value={name}
+            onChangeText={setName}
+            placeholder="Alex Johnson"
+          />
         </View>
         <View>
           <Label>Age</Label>
-          <Input value={age} onChangeText={setAge} keyboardType="number-pad" placeholder="28" />
+          <Input
+            value={age}
+            onChangeText={setAge}
+            keyboardType="number-pad"
+            placeholder="28"
+          />
         </View>
         <View>
           <Label>Sex</Label>
@@ -58,7 +77,11 @@ export default function BasicInfo() {
           title="Continue"
           disabled={!valid}
           onPress={async () => {
-            await setItem("onboarding.basicInfo", { name, sex, age: Number(age) });
+            await setItem("onboarding.basicInfo", {
+              name,
+              sex,
+              age: Number(age),
+            });
             router.push("/onboarding/body-metrics");
           }}
         />

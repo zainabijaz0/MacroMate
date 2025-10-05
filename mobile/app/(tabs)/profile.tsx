@@ -5,7 +5,10 @@ import { Link } from "expo-router";
 
 export default function Profile() {
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
       <Text className="text-2xl font-bold text-text-primary">Profile</Text>
       <View className="mt-4 gap-3">
         <Link href="/profile/preferences" asChild>

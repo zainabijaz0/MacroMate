@@ -11,12 +11,18 @@ export default function SnapMeal() {
     if (fromCamera) {
       const permission = await ImagePicker.requestCameraPermissionsAsync();
       if (permission.status !== "granted") return;
-      const res = await ImagePicker.launchCameraAsync({ quality: 0.7, base64: false });
+      const res = await ImagePicker.launchCameraAsync({
+        quality: 0.7,
+        base64: false,
+      });
       if (!res.canceled) setUri(res.assets[0].uri);
     } else {
       const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (perm.status !== "granted") return;
-      const res = await ImagePicker.launchImageLibraryAsync({ quality: 0.7, base64: false });
+      const res = await ImagePicker.launchImageLibraryAsync({
+        quality: 0.7,
+        base64: false,
+      });
       if (!res.canceled) setUri(res.assets[0].uri);
     }
     setResult(null);
@@ -30,18 +36,30 @@ export default function SnapMeal() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
       <Text className="text-2xl font-bold text-text-primary">Snap Meal</Text>
-      <Text className="mt-1 text-text-secondary">Use camera or gallery to log meals</Text>
+      <Text className="mt-1 text-text-secondary">
+        Use camera or gallery to log meals
+      </Text>
 
       <View className="mt-4 flex-row gap-2">
         <Button title="Camera" onPress={() => pick(true)} />
-        <Button title="Gallery" variant="secondary" onPress={() => pick(false)} />
+        <Button
+          title="Gallery"
+          variant="secondary"
+          onPress={() => pick(false)}
+        />
       </View>
 
       {uri ? (
         <View className="mt-4">
-          <Image source={{ uri }} style={{ width: "100%", height: 240, borderRadius: 12 }} />
+          <Image
+            source={{ uri }}
+            style={{ width: "100%", height: 240, borderRadius: 12 }}
+          />
           <View className="mt-3">
             <Button title="Analyze" onPress={analyze} />
           </View>
@@ -50,7 +68,9 @@ export default function SnapMeal() {
 
       {result ? (
         <View className="mt-4 p-4 bg-white rounded-xl border border-neutral-200">
-          <Text className="text-base font-semibold text-text-primary">Detected</Text>
+          <Text className="text-base font-semibold text-text-primary">
+            Detected
+          </Text>
           <Text className="mt-1 text-text-secondary">{result}</Text>
         </View>
       ) : null}

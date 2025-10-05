@@ -11,10 +11,19 @@ export default function CheatMealBalance() {
 
   return (
     <View className="flex-1 items-center justify-center bg-neutral-50 p-4">
-      <Text className="text-2xl font-bold text-text-primary">Cheat Meal Balance</Text>
+      <Text className="text-2xl font-bold text-text-primary">
+        Cheat Meal Balance
+      </Text>
       <View className="mt-6">
         <Svg width={size} height={size}>
-          <Circle cx={size / 2} cy={size / 2} r={r} stroke="#EEF2F6" strokeWidth={stroke} fill="none" />
+          <Circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            stroke="#EEF2F6"
+            strokeWidth={stroke}
+            fill="none"
+          />
           <Circle
             cx={size / 2}
             cy={size / 2}

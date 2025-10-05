@@ -15,7 +15,13 @@ export default function TabsLayout() {
             profile: ["person-outline", "person"],
           };
           const [off, on] = map[route.name] || ["ellipse-outline", "ellipse"];
-          return <Ionicons name={focused ? (on as any) : (off as any)} size={size} color={focused ? "#2FA4FF" : "#64748B"} />;
+          return (
+            <Ionicons
+              name={focused ? (on as any) : (off as any)}
+              size={size}
+              color={focused ? "#2FA4FF" : "#64748B"}
+            />
+          );
         },
       })}
     >

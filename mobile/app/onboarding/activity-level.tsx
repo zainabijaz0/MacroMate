@@ -15,9 +15,16 @@ export default function ActivityLevel() {
   const [value, setValue] = useState<string | null>(null);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
-      <Text className="text-2xl font-bold text-text-primary">Activity Level</Text>
-      <Text className="mt-1 text-text-secondary">Choose your typical weekly activity.</Text>
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
+      <Text className="text-2xl font-bold text-text-primary">
+        Activity Level
+      </Text>
+      <Text className="mt-1 text-text-secondary">
+        Choose your typical weekly activity.
+      </Text>
 
       <View className="mt-4 gap-3">
         {OPTIONS.map((o) => (
@@ -30,7 +37,9 @@ export default function ActivityLevel() {
                 : "rounded-xl border border-neutral-200 bg-white p-4"
             }
           >
-            <Text className="text-base font-semibold text-text-primary">{o.title}</Text>
+            <Text className="text-base font-semibold text-text-primary">
+              {o.title}
+            </Text>
             <Text className="text-sm text-text-secondary">{o.desc}</Text>
           </Pressable>
         ))}

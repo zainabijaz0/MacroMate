@@ -18,10 +18,16 @@ const LINKS = [
 
 export default function Command() {
   const [q, setQ] = useState("");
-  const results = useMemo(() => LINKS.filter((l) => l.label.toLowerCase().includes(q.toLowerCase())), [q]);
+  const results = useMemo(
+    () => LINKS.filter((l) => l.label.toLowerCase().includes(q.toLowerCase())),
+    [q],
+  );
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
       <Text className="text-2xl font-bold text-text-primary">Command</Text>
       <TextInput
         placeholder="Search…"
@@ -32,7 +38,9 @@ export default function Command() {
       <View className="mt-4 gap-2">
         {results.map((r) => (
           <Link key={r.href} href={r.href}>
-            <Text className="px-4 py-3 rounded-lg bg-white border border-neutral-200 text-text-primary">{r.label}</Text>
+            <Text className="px-4 py-3 rounded-lg bg-white border border-neutral-200 text-text-primary">
+              {r.label}
+            </Text>
           </Link>
         ))}
       </View>

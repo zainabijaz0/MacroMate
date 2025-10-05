@@ -1,7 +1,13 @@
 import React from "react";
 import { Pressable, View } from "react-native";
 
-export function Checkbox({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+export function Checkbox({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
   return (
     <Pressable
       accessibilityRole="checkbox"

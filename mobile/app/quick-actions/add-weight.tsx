@@ -11,7 +11,10 @@ export default function AddWeight() {
   const valid = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number(weight) > 0;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
       <Text className="text-2xl font-bold text-text-primary">Add Weight</Text>
       <Text className="mt-1 text-text-secondary">Track your progress</Text>
 
@@ -22,15 +25,24 @@ export default function AddWeight() {
         </View>
         <View>
           <Label>Weight</Label>
-          <Input value={weight} onChangeText={setWeight} keyboardType="decimal-pad" placeholder="70" />
+          <Input
+            value={weight}
+            onChangeText={setWeight}
+            keyboardType="decimal-pad"
+            placeholder="70"
+          />
         </View>
       </View>
 
       <View className="mt-6">
-        <Button title="Save" disabled={!valid} onPress={async () => {
-          const Toast = (await import("react-native-toast-message")).default;
-          Toast.show({ type: "success", text1: "Weight logged" });
-        }} />
+        <Button
+          title="Save"
+          disabled={!valid}
+          onPress={async () => {
+            const Toast = (await import("react-native-toast-message")).default;
+            Toast.show({ type: "success", text1: "Weight logged" });
+          }}
+        />
       </View>
     </ScrollView>
   );

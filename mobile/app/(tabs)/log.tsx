@@ -5,7 +5,10 @@ import { Link } from "expo-router";
 
 export default function Log() {
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
       <Text className="text-2xl font-bold text-text-primary">Log</Text>
       <View className="mt-4 gap-3">
         <Link href="/quick-actions/add-weight" asChild>

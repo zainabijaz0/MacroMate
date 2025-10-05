@@ -28,9 +28,14 @@ export default function BodyMetrics() {
   const valid = parsedH > 0 && parsedW > 0;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
       <Text className="text-2xl font-bold text-text-primary">Body Metrics</Text>
-      <Text className="mt-1 text-text-secondary">We'll use this to personalize your plan</Text>
+      <Text className="mt-1 text-text-secondary">
+        We'll use this to personalize your plan
+      </Text>
 
       <View className="mt-5 gap-3">
         <View>
@@ -58,15 +63,27 @@ export default function BodyMetrics() {
         </View>
         <View>
           <Label>{units === "metric" ? "Height (cm)" : "Height (in)"}</Label>
-          <Input value={height} onChangeText={setHeight} keyboardType="number-pad" placeholder={units === "metric" ? "175" : "69"} />
+          <Input
+            value={height}
+            onChangeText={setHeight}
+            keyboardType="number-pad"
+            placeholder={units === "metric" ? "175" : "69"}
+          />
         </View>
         <View>
           <Label>{units === "metric" ? "Weight (kg)" : "Weight (lb)"}</Label>
-          <Input value={weight} onChangeText={setWeight} keyboardType="number-pad" placeholder={units === "metric" ? "70" : "154"} />
+          <Input
+            value={weight}
+            onChangeText={setWeight}
+            keyboardType="number-pad"
+            placeholder={units === "metric" ? "70" : "154"}
+          />
         </View>
         {bmi ? (
           <View className="mt-1">
-            <Text className="text-sm text-text-secondary">Estimated BMI: {bmi.toFixed(1)}</Text>
+            <Text className="text-sm text-text-secondary">
+              Estimated BMI: {bmi.toFixed(1)}
+            </Text>
           </View>
         ) : null}
       </View>
@@ -76,7 +93,12 @@ export default function BodyMetrics() {
           title="Continue"
           disabled={!valid}
           onPress={async () => {
-            await setItem("onboarding.bodyMetrics", { units, height: parsedH, weight: parsedW, bmi });
+            await setItem("onboarding.bodyMetrics", {
+              units,
+              height: parsedH,
+              weight: parsedW,
+              bmi,
+            });
             router.push("/onboarding/dietary-preferences");
           }}
         />

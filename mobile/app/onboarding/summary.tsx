@@ -20,16 +20,24 @@ export default function Summary() {
   }, []);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} className="bg-neutral-50">
+    <ScrollView
+      contentContainerStyle={{ padding: 16 }}
+      className="bg-neutral-50"
+    >
       <Text className="text-2xl font-bold text-text-primary">Summary</Text>
       <Text className="mt-1 text-text-secondary">Review your selections</Text>
 
       <View className="mt-4 bg-white rounded-xl p-4 border border-neutral-200">
-        <Text className="text-text-primary">{JSON.stringify(data, null, 2)}</Text>
+        <Text className="text-text-primary">
+          {JSON.stringify(data, null, 2)}
+        </Text>
       </View>
 
       <View className="mt-6">
-        <Button title="Complete" onPress={() => router.push("/onboarding/final-complete") } />
+        <Button
+          title="Complete"
+          onPress={() => router.push("/onboarding/final-complete")}
+        />
       </View>
     </ScrollView>
   );

@@ -10,8 +10,16 @@ export type ButtonProps = PressableProps & {
   variant?: Variant;
 };
 
-export function Button({ title, variant = "primary", className, disabled, onPress, ...props }: ButtonProps & { className?: string }) {
-  const base = "px-5 py-3 rounded-lg items-center justify-center active:opacity-80";
+export function Button({
+  title,
+  variant = "primary",
+  className,
+  disabled,
+  onPress,
+  ...props
+}: ButtonProps & { className?: string }) {
+  const base =
+    "px-5 py-3 rounded-lg items-center justify-center active:opacity-80";
   const variants: Record<Variant, string> = {
     primary: "bg-primary",
     secondary: "bg-secondary",
@@ -21,10 +29,17 @@ export function Button({ title, variant = "primary", className, disabled, onPres
   return (
     <Pressable
       accessibilityRole="button"
-      className={cn(base, variants[variant], disabled && "opacity-50", className)}
+      className={cn(
+        base,
+        variants[variant],
+        disabled && "opacity-50",
+        className,
+      )}
       disabled={disabled}
       onPress={async (e) => {
-        try { await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium); } catch {}
+        try {
+          await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+        } catch {}
         onPress?.(e);
       }}
       {...props}
